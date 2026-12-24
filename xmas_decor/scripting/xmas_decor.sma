@@ -28,7 +28,8 @@
  *    2. folder models/xmas_decor do cstrike/models/ (na FastDL tez)
  *
  *  LICENCJA
- *    GNU GPL v2 lub nowsza, kod i modele
+ *    GNU GPL v2 lub nowsza: kod, 13 modeli ozdob i lampki.
+ *    Modele 4 choinek i balwana: stare paczki z gamebanana.com, nie nasze.
  */
 
 #include <amxmodx>
@@ -60,6 +61,7 @@ enum _:Kind
 	K_Key[16],          // nazwa w pliku, nie zmieniac
 	K_Name[32],
 	K_Model[24],
+	K_Lights[16],       // osobny model lampek, "" = brak
 	bool:K_Wall,        // wisi na scianie
 	bool:K_Blink,       // skorki to migajace lampki, nie kolory do wyboru
 	K_Skins,
@@ -70,36 +72,36 @@ enum _:Kind
 };
 
 new const g_Kind[][Kind] = {
-	{ "choinka_mala",   "Choinka mała",        "choinka_mala", false, true,  1,  20.0,   0.0,  64.0, 0.0 },
-	{ "choinka_srednia","Choinka średnia",     "choinka_srednia", false, true,  1,  33.0,   0.0, 105.0, 0.0 },
-	{ "choinka_duza",   "Choinka duża",        "choinka_duza", false, true,  1,  56.0,   0.0, 180.0, 0.0 },
-	{ "choinka_snieg",  "Choinka ośnieżona",   "choinka_snieg", false, true,  1,  54.0,   0.0, 175.0, 0.0 },
-	{ "balwan",         "Bałwanek",            "balwan", false, false, 1,  29.0,   0.0,  73.0, 3.0 },
-	{ "prezent",        "Prezent",             "prezent",    false, false, 4, 26.0,   0.0,  40.0,  0.0 },
-	{ "prezenty",       "Stos prezentów",      "prezenty",   false, false, 4, 34.0,   0.0,  46.0,  0.0 },
-	{ "mikolaj",        "Święty Mikołaj",      "mikolaj",    false, false, 1, 24.0,   0.0,  70.0,  0.0 },
-	{ "renifer",        "Renifer",             "renifer",    false, false, 1, 34.0,   0.0,  81.0,  0.0 },
-	{ "sanie",          "Sanie z prezentami",  "sanie",      false, false, 1, 41.0,   0.0,  50.0,  0.0 },
-	{ "piernik",        "Piernikowy ludzik",   "piernik",    false, false, 1, 21.0,   0.0,  45.0,  0.0 },
-	{ "laska",          "Laska cukrowa",       "laska",      false, false, 2, 22.0,   0.0,  71.0,  0.0 },
-	{ "bombka",         "Wielka bombka",       "bombka",     false, false, 4, 18.0,   0.0,  44.0,  0.0 },
-	{ "latarnia",       "Latarnia ze świecą",  "latarnia",   false, false, 1, 27.0,   0.0,  45.0,  0.0 },
-	{ "wieniec",        "Wieniec (ściana)",    "wieniec",    true,  true,  1, 25.0, -33.0,  25.0,  0.0 },
-	{ "gwiazda",        "Świecąca gwiazda (ściana)", "gwiazda", true,  false, 1, 46.0, -46.0,  46.0,  0.0 },
-	{ "skarpeta",       "Skarpeta (ściana)",   "skarpeta",   true,  false, 2, 19.0, -39.0,  10.0,  0.0 },
-	{ "lampki",         "Sznur lampek (ściana)", "lampki",      true,  true,  1, 103.0, -28.0,  8.0,  0.0 }
+	{ "choinka_mala",   "Choinka mała",        "choinka_mini",  "lampki_mini",  false, false, 1, 30.0,   0.0,  61.0,  1.0 },
+	{ "choinka_srednia","Choinka średnia",     "choinka_mala",  "lampki_mala",  false, false, 1, 50.0,   0.0, 101.0,  0.0 },
+	{ "choinka_duza",   "Choinka duża",        "choinka_duza",  "lampki_duza",  false, false, 1, 88.0,   0.0, 180.0,  0.0 },
+	{ "choinka_snieg",  "Choinka ośnieżona",   "choinka_snieg", "lampki_snieg", false, false, 1, 88.0,   0.0, 175.0, 44.0 },
+	{ "balwan",         "Bałwanek",            "balwan",        "",             false, false, 1, 30.0,   0.0,  79.0,  3.0 },
+	{ "prezent",        "Prezent",             "prezent",    "",             false, false, 4, 26.0,   0.0,  40.0,  0.0 },
+	{ "prezenty",       "Stos prezentów",      "prezenty",   "",             false, false, 4, 34.0,   0.0,  46.0,  0.0 },
+	{ "mikolaj",        "Święty Mikołaj",      "mikolaj",    "",             false, false, 1, 24.0,   0.0,  70.0,  0.0 },
+	{ "renifer",        "Renifer",             "renifer",    "",             false, false, 1, 34.0,   0.0,  81.0,  0.0 },
+	{ "sanie",          "Sanie z prezentami",  "sanie",      "",             false, false, 1, 41.0,   0.0,  50.0,  0.0 },
+	{ "piernik",        "Piernikowy ludzik",   "piernik",    "",             false, false, 1, 21.0,   0.0,  45.0,  0.0 },
+	{ "laska",          "Laska cukrowa",       "laska",      "",             false, false, 2, 22.0,   0.0,  71.0,  0.0 },
+	{ "bombka",         "Wielka bombka",       "bombka",     "",             false, false, 4, 18.0,   0.0,  44.0,  0.0 },
+	{ "latarnia",       "Latarnia ze świecą",  "latarnia",   "",             false, false, 1, 27.0,   0.0,  45.0,  0.0 },
+	{ "wieniec",        "Wieniec (ściana)",    "wieniec",    "",             true,  true,  1, 25.0, -33.0,  25.0,  0.0 },
+	{ "gwiazda",        "Świecąca gwiazda (ściana)", "gwiazda", "",          true,  false, 1, 46.0, -46.0,  46.0,  0.0 },
+	{ "skarpeta",       "Skarpeta (ściana)",   "skarpeta",   "",             true,  false, 2, 19.0, -39.0,  10.0,  0.0 },
+	{ "lampki",         "Sznur lampek (ściana)", "lampki",      "",             true,  true,  1, 103.0, -28.0,  8.0,  0.0 }
 };
 
-enum _:Item { I_Kind, I_Ent, I_Skin, Float:I_X, Float:I_Y, Float:I_Z, Float:I_Yaw, bool:I_Clear };
+enum _:Item { I_Kind, I_Ent, I_Lights, I_Skin, Float:I_X, Float:I_Y, Float:I_Z, Float:I_Yaw, bool:I_Clear };
 
 new g_Item[MAX_ITEMS][Item], g_Num;
-new bool:g_Ok[sizeof g_Kind];
+new bool:g_Ok[sizeof g_Kind], bool:g_OkLights[sizeof g_Kind];
 new bool:g_Season, g_InfoTarget, g_Blink, g_File[128];
 
 // edytor: jeden admin naraz
 new g_Ed, g_Sel, g_Skin, g_Moving = -1, g_Aimed = -1;
 new Float:g_Rot, Float:g_Up, Float:g_Pos[3], Float:g_Yaw, bool:g_CanPlace;
-new g_Ghost, g_Pack, g_MenuId, g_LastText[512];
+new g_Ghost, g_GhostLights, g_Pack, g_MenuId, g_LastText[512];
 
 new cvOn;
 
@@ -122,6 +124,10 @@ public plugin_precache()
 			continue;
 		}
 		precache_model(file);
+		if (!g_Kind[i][K_Lights][0]) continue;
+		model_path(g_Kind[i][K_Lights], file, charsmax(file));
+		g_OkLights[i] = bool:file_exists(file, true);
+		if (g_OkLights[i]) precache_model(file);
 	}
 }
 
@@ -215,7 +221,8 @@ add_item(k, const Float:pos[3], Float:yaw, skin)
 	new i = g_Num++;
 	g_Item[i][I_Kind] = k;
 	g_Item[i][I_Clear] = false;
-	g_Item[i][I_Ent] = make_ent(k);
+	g_Item[i][I_Ent] = make_ent(k, false);
+	g_Item[i][I_Lights] = make_ent(k, true);
 	set_item(i, pos, yaw, skin);
 }
 
@@ -227,26 +234,29 @@ set_item(i, const Float:pos[3], Float:yaw, skin)
 	g_Item[i][I_Yaw] = _:yaw;
 	g_Item[i][I_Skin] = skin;
 	put_ent(g_Item[i][I_Ent], g_Item[i][I_Kind], pos, yaw);
+	put_ent(g_Item[i][I_Lights], g_Item[i][I_Kind], pos, yaw);
 	show_item(i);
 }
 
 remove_item(i)
 {
 	kill_ent(g_Item[i][I_Ent]);
+	kill_ent(g_Item[i][I_Lights]);
 	g_Num--;
 	// kolejnosc zostaje, zeby "cofnij ostatnia" dzialalo
 	for (; i < g_Num; i++)
 		for (new a = 0; a < Item; a++) g_Item[i][a] = g_Item[i + 1][a];
 }
 
-make_ent(k)
+make_ent(k, bool:lights)
 {
-	if (!g_Ok[k]) return 0;
+	if (lights ? !g_OkLights[k] : !g_Ok[k]) return 0;
 	new ent = engfunc(EngFunc_CreateNamedEntity, g_InfoTarget);
 	if (!pev_valid(ent)) return 0;
 
 	new file[64];
-	model_path(g_Kind[k][K_Model], file, charsmax(file));
+	if (lights) model_path(g_Kind[k][K_Lights], file, charsmax(file));
+	else model_path(g_Kind[k][K_Model], file, charsmax(file));
 	set_pev(ent, pev_classname, CLASS);
 	engfunc(EngFunc_SetModel, ent, file);
 	set_pev(ent, pev_solid, SOLID_NOT);
@@ -293,6 +303,7 @@ show_item(i)
 	new bool:on = decor_on() && i != g_Moving;
 	new blink = (g_Blink + i) % COLORS;
 	show_ent(g_Item[i][I_Ent], on, g_Kind[g_Item[i][I_Kind]][K_Blink] ? blink : g_Item[i][I_Skin]);
+	show_ent(g_Item[i][I_Lights], on, blink);
 }
 
 public task_Blink()
@@ -448,6 +459,7 @@ stop_edit()
 	remove_task(TASK_GHOST);
 	unregister_forward(FM_AddToFullPack, g_Pack);
 	kill_ent(g_Ghost);
+	kill_ent(g_GhostLights);
 	g_Ed = 0;
 	g_Aimed = -1;
 	drop_moving();
@@ -464,16 +476,18 @@ drop_moving()
 pick_kind(k)
 {
 	kill_ent(g_Ghost);
+	kill_ent(g_GhostLights);
 	g_Sel = k;
 	if (k < 0) return;
-	g_Ghost = make_ent(k);
+	g_Ghost = make_ent(k, false);
+	g_GhostLights = make_ent(k, true);
 }
 
 public client_disconnected(id) if (id == g_Ed) stop_edit();
 
 public fw_AddToFullPack(es, e, ent, host, flags, player, set)
 {
-	if (player || host == g_Ed || !ent || ent != g_Ghost) return FMRES_IGNORED;
+	if (player || host == g_Ed || !ent || (ent != g_Ghost && ent != g_GhostLights)) return FMRES_IGNORED;
 	forward_return(FMV_CELL, 0);
 	return FMRES_SUPERCEDE;
 }
@@ -497,7 +511,9 @@ refresh(bool:force)
 	if (g_Sel >= 0)
 	{
 		put_ent(g_Ghost, g_Sel, g_Pos, g_Yaw);
+		put_ent(g_GhostLights, g_Sel, g_Pos, g_Yaw);
 		show_ent(g_Ghost, true, g_Kind[g_Sel][K_Blink] ? g_Blink : g_Skin);
+		show_ent(g_GhostLights, true, g_Blink);
 		if (g_Ghost)
 		{
 			static const Float:good[3] = { 0.0, 255.0, 60.0 }, Float:bad[3] = { 255.0, 30.0, 0.0 };
