@@ -1,0 +1,23 @@
+[pl]
+BT_HINT = Naciśnij E, aby przejąć: %s (%d HP, %s)
+BT_TAKEN = ^4[Bot]^1 ^3%s^1 przejmuje bota ^4%s^1.
+BT_UNAVAILABLE = ^4[Bot]^1 Bota przejmiesz po śmierci, gdy w Twojej drużynie żyje jakiś bot.
+BT_NO_ACCESS = ^4[Bot]^1 Nie masz uprawnień do przejmowania botów.
+BT_LIMIT = ^4[Bot]^1 Wykorzystałeś już limit przejęć w tej rundzie (%d).
+BT_GONE = ^4[Bot]^1 Tego bota nie można już przejąć.
+BT_MENU = Którego bota przejąć?
+BT_BACK = Wstecz
+BT_NEXT = Dalej
+BT_EXIT = Zamknij
+
+[en]
+BT_HINT = Press E to take over: %s (%d HP, %s)
+BT_TAKEN = ^4[Bot]^1 ^3%s^1 takes over bot ^4%s^1.
+BT_UNAVAILABLE = ^4[Bot]^1 You can take over a bot after you die, if one is alive in your team.
+BT_NO_ACCESS = ^4[Bot]^1 You are not allowed to take over bots.
+BT_LIMIT = ^4[Bot]^1 You have used all your takeovers in this round (%d).
+BT_GONE = ^4[Bot]^1 This bot can no longer be taken over.
+BT_MENU = Which bot do you want to take over?
+BT_BACK = Back
+BT_NEXT = Next
+BT_EXIT = Exit

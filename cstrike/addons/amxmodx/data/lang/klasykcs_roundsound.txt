@@ -1,0 +1,31 @@
+[pl]
+RS_ON = ^4[KlasykCS]^1 Muzyka na koniec rundy: ^4włączona^1.
+RS_OFF = ^4[KlasykCS]^1 Muzyka na koniec rundy: ^3wyłączona^1.
+RS_NOW = ^4[KlasykCS]^1 Gramy: ^3%s^1 (^4/muzyka^1 wyłącza)
+RS_LAST = ^4[KlasykCS]^1 Ostatni utwór: ^3%s
+RS_NOTHING_YET = ^4[KlasykCS]^1 Na tej mapie nic jeszcze nie grało.
+RS_LIST_HEAD = Wczytane pliki: %d
+RS_LIST_FOOT = Brakuje pliku? Powód jest w logu: addons/amxmodx/logs
+RS_BAD_NUMBER = Podaj numer od 1 do %d (lista: amx_rs_lista)
+RS_PLAYING = Gram: %s
+RS_NO_FILES = ^4[KlasykCS]^1 Na tej mapie nie ma muzyki.
+RS_MENU_TITLE = \yUtwory na tej mapie
+RS_MENU_BACK = Wstecz
+RS_MENU_NEXT = Dalej
+RS_MENU_EXIT = Zamknij
+
+[en]
+RS_ON = ^4[KlasykCS]^1 End of round music: ^4on^1.
+RS_OFF = ^4[KlasykCS]^1 End of round music: ^3off^1.
+RS_NOW = ^4[KlasykCS]^1 Now playing: ^3%s^1 (^4/roundsound^1 turns it off)
+RS_LAST = ^4[KlasykCS]^1 Last track: ^3%s
+RS_NOTHING_YET = ^4[KlasykCS]^1 Nothing has been played on this map yet.
+RS_LIST_HEAD = Loaded files: %d
+RS_LIST_FOOT = File missing? See the reason in addons/amxmodx/logs
+RS_BAD_NUMBER = Use a number from 1 to %d (list: amx_rs_lista)
+RS_PLAYING = Playing: %s
+RS_NO_FILES = ^4[KlasykCS]^1 There is no music on this map.
+RS_MENU_TITLE = \yTracks on this map
+RS_MENU_BACK = Back
+RS_MENU_NEXT = Next
+RS_MENU_EXIT = Exit

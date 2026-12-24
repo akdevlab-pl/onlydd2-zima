@@ -1,0 +1,7 @@
+[pl]
+KA_CHAT = ^4[Asysta]^1 %s i %s zabili %s. Asysta: %d HP
+KA_HUD = %s + %s zabili %s
+
+[en]
+KA_CHAT = ^4[Assist]^1 %s and %s killed %s. Assist: %d HP
+KA_HUD = %s + %s killed %s

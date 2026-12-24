@@ -1,0 +1,53 @@
+Only DD2 - paczka na serwer CS 1.6, wersja 1.0
+Autor paczki: AK-DeVLab, AK-DevLab.pl
+
+To zestaw, który działał na naszym serwerze Only DD2 w grudniu 2026.
+Wymaga: AMX Mod X 1.10, Windows albo Linux. Najlepiej z ReHLDS i ReGameDLL.
+
+INSTALACJA
+  1. Zrób kopię swojego folderu cstrike. Paczka podmienia plugins.ini, amxx.cfg,
+     maps.ini, motd.txt i addons\rechecker\resources.ini.
+  2. Wgraj folder cstrike na serwer.
+  3. W addons\amxmodx\configs\amxx.cfg wpisz swoje klasyk_site, klasyk_ip, klasyk_fb
+     i klasyk_hud_site. Te teksty widzą gracze.
+  4. Zrób restart i wpisz w konsoli: amxx plugins
+
+ZIMOWA MAPA
+  Mapy de_dust2_snow nie ma w środku, bo nie jest nasza. Pobierz ją z
+  varq.net/en/maps/counter-strike-1.6/de_dust2_snow. Bez niej wszystko działa na de_dust2.
+  Głosowanie zima czy zwykłe DD2 włączysz przez klasyk_mapa_glosowanie 1.
+
+MUZYKA
+  Własne MP3 wrzuć do cstrike\sound\klasykcs\rs: tt, ct albo oba. Nowy plik zawsze
+  pod nową nazwą. Tytuły na czacie: klasyk_rs_tytul 1.
+
+BOTY
+  Potrzebny YaPB. Ustaw yb_quota_mode "fill" i yb_difficulty "1". Nicki z boty\nicki.txt
+  wklej do addons\yapb\conf\lang\en_names.cfg. Ścieżki botów są w paczce i omijają BS B,
+  bo do 4 graczy B jest zamknięte.
+
+OKNO POWITALNE
+  www\motd.jpg wgraj na swój hosting i wpisz adres (http, bez https) w klasyk_powitanie_tlo.
+
+AMXBANS I LICZNIK GRACZY
+  Są w środku, ale wyłączone, bo wymagają panelu AMXBans i bazy MySQL. Po ustawieniu
+  sql.cfg włącz je w plugins.ini, wyłącz admin.amxx, włącz moduł mysql w modules.ini,
+  a w amxx.cfg ustaw klasyk_ban_format "1" i komendę bana Trybunału (wzór jest obok).
+
+BANERY KLASYKCS.PL
+  Wyłączysz je przez klasyk_banery 0 (znikną też napisy stref) albo podmienisz plik
+  sprites\klasykcs\klasyk_baner.spr na swój.
+
+TRYBUNAŁ
+  Lista plików czitów działa z ReCheckerem. Anty-cheat sam nie banuje (trybunal_autoban 0),
+  za znany plik czita wyrzuca. Sprawdzany głównie na botach, więc najpierw patrz w logi.
+
+CO SKĄD POCHODZI
+  Nasze (GNU GPL v2 lub nowsza): wszystkie pluginy klasykcs_*, trybunal, bot_takeover
+    i kill_assist, sprite'y, lampki i prezent.
+  Nie nasze: modele bombek, choinek i bałwana. Krążą po serwerach, my mamy je z plików
+    pobranych przez grę z POHYBEL.PL. Autorów ani licencji nie znamy. Jeśli jesteś
+    autorem, napisz, a dopiszemy Cię albo je usuniemy.
+  AMXBans: CC BY-NC-SA 2.0, tylko niekomercyjnie (COPYING i CREDITS w scripting\include\amxbans).
+  Ścieżki botów: github.com/yapb/graph, CC BY-SA 4.0, usunęliśmy BS B i tunele.
+  Lista plików czitów: rehlds/ReChecker, AMXX-pl/BasePack, blendereqq/Rechecker-Database.
