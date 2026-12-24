@@ -34,9 +34,10 @@ AMXBANS I LICZNIK GRACZY
   sql.cfg włącz je w plugins.ini, wyłącz admin.amxx, włącz moduł mysql w modules.ini,
   a w amxx.cfg ustaw klasyk_ban_format "1" i komendę bana Trybunału (wzór jest obok).
 
-BANERY KLASYKCS.PL
-  Wyłączysz je przez klasyk_banery 0 (znikną też napisy stref) albo podmienisz plik
-  sprites\klasykcs\klasyk_baner.spr na swój.
+TWOJA NAZWA ZAMIAST KLASYKCS.PL
+  Banery, wybór drużyny, okno powitalne i teksty zmienisz według pliku
+  zmiana-nazwy\ZMIANA-NAZWY.txt. Grafiki zrobi Ci kreator-grafik.html z tego folderu.
+  Same banery wyłączysz przez klasyk_banery 0 (znikną też napisy stref).
 
 TRYBUNAŁ
   Lista plików czitów działa z ReCheckerem. Anty-cheat sam nie banuje (trybunal_autoban 0),

@@ -22,6 +22,10 @@ Podobnych nie znaleźliśmy na amxx.pl.
 
 Instrukcja jest w pliku CZYTAJ.txt w każdym ZIP-ie. Gotowy serwer pobiera pliki gry prosto od Valve. Zimowej mapy nie ma w plikach, pobierzesz ją z [varq.net](https://varq.net/en/maps/counter-strike-1.6/de_dust2_snow). Własne MP3 wrzuć do `cstrike/sound/klasykcs/rs`.
 
+## Twoja nazwa zamiast KlasykCS.pl
+
+W folderze [zmiana-nazwy](zmiana-nazwy) jest instrukcja krok po kroku i `kreator-grafik.html`. Otwierasz go w przeglądarce, wpisujesz nazwę i pobierasz gotowy baner, nagłówek wyboru drużyny i tło okna powitalnego.
+
 ## Jak to wygląda
 
 ![Mapa stref z tytułami władców](grafiki/4-strefy.jpg)

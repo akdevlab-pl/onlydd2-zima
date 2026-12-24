@@ -1,0 +1,74 @@
+JAK WPISAĆ SWOJĄ NAZWĘ ZAMIAST KLASYKCS.PL
+
+Ścieżki są od folderu cstrike. W gotowym serwerze to serwer\cstrike
+(folder serwer powstaje po uruchomieniu INSTALUJ.bat).
+Przed zmianami zrób kopię tego folderu.
+
+NAJSZYBCIEJ, BEZ KOMPILACJI
+  klasyk_banery 0            chowa banery i napisy stref na ścianach
+  klasyk_druzyny_grafika 0   wybór drużyny jako zwykłe menu tekstowe, bez logo
+  Wpisz to w addons\amxmodx\configs\amxx.cfg. Dalej zrób tylko krok 1.
+
+KROK 1. TEKSTY W USTAWIENIACH (Notatnik)
+  addons\amxmodx\configs\amxx.cfg
+    klasyk_hud_site        nazwa na ekranie gracza
+    klasyk_site            strona w ogłoszeniach i powitaniu na czacie
+    klasyk_ip              adres serwera w ogłoszeniach
+    klasyk_fb              grupa na Facebooku w ogłoszeniach
+    klasyk_opis_gry        kolumna Game na liście serwerów
+    klasyk_hltv_nazwa      nazwa HLTV
+    klasyk_powitanie_tlo   adres Twojego motd.jpg, patrz krok 4
+  server.cfg
+    hostname               nazwa serwera
+  addons\amxmodx\configs\amxbans.cfg
+    amxbans_servernick     tylko gdy używasz AMXBans
+  addons\amxmodx\data\lang\klasykcs_roundsound.txt
+    [KlasykCS] zamień na swój znacznik. Kodów ^4 i ^1 nie ruszaj, to kolory.
+
+KROK 2. GRAFIKI (przeglądarka)
+  Otwórz kreator-grafik.html z tego folderu, wpisz nazwę i pobierz pliki.
+  Możesz też wczytać własny obrazek.
+    moj_baner.spr   baner na ścianach DD2, 512x128
+    moj_wybor.spr   nagłówek w wyborze drużyny, 512x64
+    motd.jpg        tło okna powitalnego, 1440x720
+  Oba pliki .spr wgraj do sprites\klasykcs. Starych plików nie podmieniaj pod tą
+  samą nazwą: kto ma już stary plik, zobaczy stare logo. Dlatego nazwy są nowe.
+
+KROK 3. TEKSTY I GRAFIKI W PLUGINACH (Notepad++)
+  a) Notepad++: Szukaj, Znajdź w plikach. Folder: addons\amxmodx\scripting,
+     filtr: klasykcs_*.sma, zaznacz „Uwzględnij wielkość liter”.
+     Zamień po kolei:
+       KlasykCS.pl   na   TwojaNazwa.pl
+       KlasykCS      na   TwojaNazwa
+     Małych liter „klasykcs” nie zmieniaj, to nazwy plików i komend.
+     Podpisu „Autor: AK-DeVLab” nie usuwaj, wymaga tego licencja GPL.
+  b) W klasykcs_banery.sma popraw linię:
+       #define SPR_BANER  "sprites/klasykcs/moj_baner.spr"
+     W klasykcs_druzyny.sma popraw linię:
+       #define SPR_PASKI  "sprites/klasykcs/moj_wybor.spr"
+  c) Skompiluj: uruchom addons\amxmodx\scripting\compile.exe (na Linuksie compile.sh)
+     z AMX Mod X 1.10. Gotowe pliki klasykcs_*.amxx z folderu compiled skopiuj
+     do addons\amxmodx\plugins.
+  d) Zrób restart serwera i wpisz w konsoli: amxx plugins
+
+  Gdzie w pluginach widać nazwę:
+    klasykcs_dodatki     powitanie na czacie, tytuł /menu, regulamin
+    klasykcs_admin       tytuł /am i napis na zrzucie z banem
+    klasykcs_rangi       tytuł TOP 15
+    klasykcs_dd2         tytuł okna rekordów
+    klasykcs_ekipy       tytuł menu i okna ekip
+    klasykcs_powitanie   tytuł okna powitalnego
+    klasykcs_licznik     wpis na czacie
+    klasykcs_banery      grafika na ścianach
+    klasykcs_druzyny     grafika w wyborze drużyny
+  Do tego znacznik [KlasykCS] przed wpisami na czacie, w linii #define TAG.
+  Chcesz zmienić tylko jedno miejsce? Popraw i skompiluj tylko ten jeden plugin.
+
+KROK 4. OKNO POWITALNE
+  motd.jpg wgraj na swój hosting. Adres wpisz w klasyk_powitanie_tlo, musi zaczynać się
+  od http, bez https. Tekst dla nowych graczy zmienisz w motd.txt.
+
+FASTDL
+  Jeśli gracze pobierają pliki z FastDL, wgraj tam też oba nowe pliki .spr.
+
+Czcionka w kreatorze: Saira, licencja SIL Open Font License 1.1.
